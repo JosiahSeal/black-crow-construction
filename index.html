@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Black Crow Construction | Construction and remodeling in Denver, Colorado</title>
-<meta name="description" content="Construction and remodeling from Denver to the mountains. Call or text Black Crow Construction for a free quote.">
+<meta name="description" content="Kitchens, bathrooms and full home remodels from Denver to the mountains. Call or text Black Crow Construction for a free quote.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0b0c">
 <meta property="og:title" content="Black Crow Construction | Construction and remodeling in Denver">
@@ -14,7 +14,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://josiahseal.github.io/black-crow-construction/">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23dfa633'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="img/icon.png">
+<!-- FIRST-SCREEN PHOTO: one preload per size, matching the <picture> below -->
+<link rel="preload" as="image" href="img/hero-sm.webp" media="(max-width:640px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width:641px)" fetchpriority="high">
 <!-- GATE: first script on the page. A thumb triggers, a mouse scrubs.
      If the engine script below never runs, "js" comes back off and the whole page shows, plain. -->
 <script>(function(d,w){var c=d.classList;c.add('js');c.add(w.innerWidth>=900&&w.matchMedia('(hover:hover) and (pointer:fine)').matches?'fine':'lite');w.addEventListener('DOMContentLoaded',function(){if(!w.__engine)c.remove('js')})})(document.documentElement,window)</script>
@@ -46,7 +49,7 @@ h1{font-size:clamp(2.25rem,11.4vw,7.5rem);line-height:.96}
 h2{font-size:clamp(2.125rem,8.4vw,4.25rem)}
 .wrap{width:min(100% - 2*var(--gut),74rem);margin-inline:auto}
 section{padding-block:var(--bleed)}
-.lede{color:var(--ink-2);max-width:30ch;font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.4}
+.lede{color:var(--ink-2);max-width:30ch;font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.4;text-wrap:balance}
 
 /* the one light section: same tokens, swapped */
 .pale{--ground:var(--bone);--raise:var(--bone-raise);--ink:var(--bone-ink);--ink-2:var(--bone-ink-2);--line:var(--bone-line);--edge:var(--bone-edge);
@@ -77,9 +80,11 @@ section{padding-block:var(--bleed)}
 @media (max-width:899px){.top__quote{display:none}}
 @media (max-width:350px){.top__name b{font-size:1.0625rem}.top__name span{font-size:.625rem}.top__nav .btn{padding:.5rem .625rem;font-size:.9375rem}}
 
-/* first screen: type only, set low like a poster, with three facts ruled off underneath */
-.hero{padding:0;min-height:calc(100svh - var(--dock));display:grid;align-content:center}
-.hero__in{padding:5.5rem var(--gut) 1.5rem;display:grid;gap:2rem}
+/* first screen: headline, then his own job photo edge to edge, with the facts ruled off underneath */
+.hero{padding:0}
+.hero__in{padding:5.5rem var(--gut) 1.5rem;display:grid;gap:1.75rem}
+.hero__shot{margin:0 calc(-1*var(--gut))}
+.hero__shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--raise)}
 .hero h1 span{display:block}
 .hero .lede{margin-top:1.1rem}
 .hero__cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
@@ -89,8 +94,12 @@ section{padding-block:var(--bleed)}
 .facts dt{color:var(--ink-2)}
 .facts dd{font:800 clamp(1.5rem,6.6vw,2.25rem)/1 var(--disp);letter-spacing:-.01em;text-align:right;white-space:nowrap}
 @media (min-width:900px){
-  .hero__in{grid-template-columns:1.3fr .7fr;align-items:end;gap:4rem;padding-block:7rem 4rem;width:min(100%,80rem);margin-inline:auto}
-  .hero h1{font-size:clamp(3.5rem,6.3vw,6.75rem)}
+  .hero__in{grid-template-columns:1.1fr .9fr;align-items:center;gap:3rem 4rem;padding-block:7rem 4rem;width:min(100%,80rem);margin-inline:auto}
+  .hero h1{font-size:clamp(3.25rem,5.4vw,5.75rem)}
+  .hero__shot{margin:0}
+  .facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);column-gap:2rem}
+  .facts div{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1.1rem 0 0;border-bottom:0}
+  .facts dd{text-align:left}
 }
 /* headline rises once on load, CSS only, and ends visible even if it never runs */
 @media (prefers-reduced-motion:no-preference){
@@ -175,11 +184,18 @@ section{padding-block:var(--bleed)}
 .range{margin-top:1.5rem;font:800 clamp(1.75rem,7vw,3.25rem)/1.12 var(--disp);letter-spacing:-.015em;max-width:22ch;text-wrap:balance}
 .range span{color:var(--ink-2)}
 
-/* proof: frames for his photos and a ruled place for his reviews. Empty on purpose until he sends them. */
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:2rem}
-.shot{aspect-ratio:4/3;background:var(--raise);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-2)}
-.shot--a{grid-column:1/-1;aspect-ratio:3/2}
-@media (min-width:720px){.shots{grid-template-columns:2fr 1fr;gap:.75rem}.shot--a{grid-column:1;grid-row:1/3;aspect-ratio:auto}}
+/* proof: his own job photos, two shapes only (wide and tall), each sized so nothing jumps. Reviews get a ruled place below. */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem .5rem;margin-top:2rem}
+.shot{margin:0;display:flex;flex-direction:column}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--raise)}
+.shot--w{grid-column:1/-1}
+.shot--w img{aspect-ratio:3/2}
+.shot figcaption{margin-top:.5rem;color:var(--ink-2);font-size:.9375rem;line-height:1.3}
+@media (min-width:720px){
+  .shots{grid-template-columns:repeat(4,1fr);gap:1.75rem .75rem}
+  .shot--w{grid-column:span 2}
+  .shot--w img{aspect-ratio:auto;flex:1 1 0;height:0;min-height:0}
+}
 .note{margin-top:1rem;color:var(--ink-2);max-width:42ch}
 .note b{color:var(--ink);font-weight:600}
 .rev{margin-top:var(--bleed);border-block:1px solid var(--line);padding:2rem 0}
@@ -211,9 +227,6 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
 
 /* places, proof, close, footer */
 .places{list-style:none;margin:1.5rem 0 0;padding:0;font:800 clamp(1.5rem,7.4vw,3.25rem)/1.16 var(--disp);letter-spacing:-.015em}
-.shots{grid-template-columns:repeat(3,1fr);gap:.5rem}
-.shot{aspect-ratio:3/4}
-@media (min-width:720px){.shots{grid-template-columns:repeat(3,1fr);gap:.75rem}.shot{aspect-ratio:4/3}}
 .rev{margin-top:2rem;padding:1.5rem 0}
 .rev h3{font-size:1.5rem;margin:0}
 .rev .note{margin-top:.5rem}
@@ -223,14 +236,15 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
 .lite .close__hint{display:block}
 .lite .close .hero__cta{display:none}
 footer ul{display:grid}
+.foot__logo{display:block;width:min(15rem,72%);height:auto;margin:0 0 1.5rem -.5rem;mix-blend-mode:multiply}   /* his logo is on white: multiply sets it on the page colour */
+@media (min-width:720px){.foot{display:grid;grid-template-columns:auto 1fr;column-gap:4rem;align-items:center}.foot__logo{width:17rem;margin-bottom:0}}
 footer a{color:var(--ink-2);text-decoration:none}
 .fine footer a:hover{color:var(--ink)}
 @media (max-width:350px){footer a{font-size:.9rem}}
 
 /* wide screens: heading left, list right; the wall sits beside its captions and starts under the first screen */
 @media (min-width:900px){
-  .hero{min-height:0}
-  .hero__in{padding-block:9.5rem 4rem}
+  .hero__in{padding-block:8.5rem 4rem}
   .split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:4rem;align-items:start}
   .split .rows,.split .faq,.split .places{margin-top:0}
   .split .places{font-size:clamp(1.75rem,3.2vw,3.25rem);white-space:nowrap}
@@ -291,16 +305,23 @@ footer a{color:var(--ink-2);text-decoration:none}
     <div class="hero__in">
       <div>
         <h1><span>Built right,</span><span>Denver to the</span><span>mountains.</span></h1>
-        <p class="lede">Construction and remodeling, start to finish.</p>
+        <p class="lede">Quality work. Reliable service. Built to last.</p>
         <div class="hero__cta">
           <a class="btn btn--go" href="#contact" data-quote>Free quote</a>
           <a class="btn" href="tel:+17202769834">Call 720-276-9834</a>
         </div>
       </div>
+      <figure class="hero__shot">
+        <picture>
+          <source media="(max-width:640px)" srcset="img/hero-sm.webp" width="760" height="570">
+          <img src="img/hero.webp" alt="Wood-slat accent wall with a built-in fireplace, built by Black Crow Construction" width="1080" height="810" fetchpriority="high" decoding="async">
+        </picture>
+      </figure>
       <dl class="facts">
         <div><dt>Owner</dt><dd>Jose Avila</dd></div>
         <div><dt>Quotes</dt><dd>Free</dd></div>
         <div><dt>Work comes from</dt><dd>Referrals</dd></div>
+        <div><dt>Hablamos</dt><dd>Español</dd></div>
       </dl>
     </div>
   </section>
@@ -387,11 +408,12 @@ footer a{color:var(--ink-2);text-decoration:none}
       <ul class="rows">
         <li class="rv" style="--i:0"><a href="#contact" data-quote="Kitchen">Kitchen</a></li>
         <li class="rv" style="--i:1"><a href="#contact" data-quote="Bathroom">Bathroom</a></li>
-        <li class="rv" style="--i:2"><a href="#contact" data-quote="Basement">Basement</a></li>
-        <li class="rv" style="--i:3"><a href="#contact" data-quote="Addition">Addition</a></li>
+        <li class="rv" style="--i:2"><a href="#contact" data-quote="Full home remodel">Full home remodel</a></li>
+        <li class="rv" style="--i:3"><a href="#contact" data-quote="Drywall and paint">Drywall and paint</a></li>
         <li class="rv" style="--i:4"><a href="#contact" data-quote="Deck">Deck</a></li>
+        <li class="rv" style="--i:5"><a href="#contact" data-quote="Landscaping">Landscaping</a></li>
       </ul>
-      <p class="rows__more">Something else? Ask in the free quote.</p>
+      <p class="rows__more">Also custom woodwork, roofing, plumbing, fencing and windows. Ask in the free quote.</p>
       </div>
     </div>
   </section>
@@ -411,10 +433,17 @@ footer a{color:var(--ink-2);text-decoration:none}
   <section id="proof" style="padding-top:0">
     <div class="wrap">
       <h2>Recent work</h2>
-      <div class="shots rv"><div class="shot"></div><div class="shot"></div><div class="shot"></div></div>
+      <div class="shots">
+        <figure class="shot shot--w rv"><img src="img/kitchen.webp" alt="Remodeled kitchen with a white island and a black range hood" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Kitchen, full home remodel</figcaption></figure>
+        <figure class="shot rv" style="--i:1"><img src="img/bathroom.webp" alt="Remodeled bathroom with a new vanity, round mirror and tile floor" width="780" height="1040" loading="lazy" decoding="async"><figcaption>Bathroom remodel</figcaption></figure>
+        <figure class="shot rv" style="--i:2"><img src="img/island.webp" alt="Kitchen island with new panelling and dark paint" width="780" height="1040" loading="lazy" decoding="async"><figcaption>Kitchen island, Denver</figcaption></figure>
+        <figure class="shot rv"><img src="img/deck.webp" alt="Covered deck and stairs, refreshed and painted" width="780" height="1040" loading="lazy" decoding="async"><figcaption>Deck refresh and paint</figcaption></figure>
+        <figure class="shot rv" style="--i:1"><img src="img/fireplace.webp" alt="Living room wall with wood slats and a built-in fireplace" width="780" height="1040" loading="lazy" decoding="async"><figcaption>Custom fireplace wall</figcaption></figure>
+        <figure class="shot shot--w rv" style="--i:2"><img src="img/living.webp" alt="Living room and kitchen bar after a full home remodel" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Living room, same remodel</figcaption></figure>
+      </div>
       <div class="rev rv">
         <h3>Google reviews</h3>
-        <p class="note"><b>Preview note for Jose.</b> Your job photos fill the frames above. Reviews from your Google profile show here, word for word.</p>
+        <p class="note"><b>Preview note for Jose.</b> The photos are from your Instagram. Reviews from your Google profile show here, word for word.</p>
       </div>
     </div>
   </section>
@@ -426,6 +455,7 @@ footer a{color:var(--ink-2);text-decoration:none}
         <details><summary>Is the quote free?</summary><p>It is. Jose looks at the job first, then gives you a number.</p></details>
         <details><summary>Who does the work?</summary><p>Jose Avila and his own crew.</p></details>
         <details><summary>How soon can you start?</summary><p>It depends on the job. Ask early and Jose will give you a date.</p></details>
+        <details><summary>¿Hablan español?</summary><p>Sí, hablamos español.</p></details>
         <details><summary>How do I get started?</summary><p>Hit Free quote and answer six short questions. It writes the text for you to send, and Jose gets back to you.</p></details>
       </div>
     </div>
@@ -445,14 +475,17 @@ footer a{color:var(--ink-2);text-decoration:none}
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
+<footer class="pale">
+  <div class="wrap foot">
+    <img class="foot__logo" src="img/logo.webp" alt="Black Crow Construction logo" width="640" height="439" loading="lazy" decoding="async">
+    <div>
     <p>Black Crow Construction LLC<br>Denver, Colorado</p>
     <ul>
       <li><a href="tel:+17202769834">720-276-9834</a></li>
       <li><a href="mailto:blackcrowconstruction0@gmail.com">blackcrowconstruction0@gmail.com</a></li>
       <li><a href="https://www.instagram.com/blackcrow.construction/" rel="noopener">Instagram @blackcrow.construction</a></li>
     </ul>
+    </div>
   </div>
 </footer>
 
@@ -564,7 +597,7 @@ footer a{color:var(--ink-2);text-decoration:none}
     askUrl: "",
     hello: "Hi, this is the quote helper for Black Crow Construction. Six quick questions, then it writes the text for you to send. Jose gets back to you with a free quote.",
     steps: [
-      { key: "job",     ask: "What are you building?", chips: ["Kitchen", "Bathroom", "Basement", "Addition", "Deck", "Something else"] },
+      { key: "job",     ask: "What are you building?", chips: ["Kitchen", "Bathroom", "Full home remodel", "Drywall and paint", "Deck", "Landscaping", "Something else"] },
       { key: "phone",   ask: "Best number to reach you?", type: "tel", auto: "tel" },
       { key: "town",    ask: "Where is the job?", chips: ["Denver", "Northern Colorado", "Southern Colorado", "A mountain city"], auto: "address-level2" },
       { key: "when",    ask: "When do you want to start?", chips: ["As soon as possible", "In a few months", "Just pricing it"] },
