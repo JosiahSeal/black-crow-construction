@@ -131,9 +131,12 @@ section{padding-block:var(--bleed)}
 .door{fill:var(--accent)}
 .door-in{fill:none;stroke:var(--on-accent);stroke-width:1.5;opacity:.55}
 .knob{fill:var(--on-accent)}
-.crow{fill:var(--ground);stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round}
-.crow-leg{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round}
-.crow-eye{fill:var(--accent)}
+.crow{fill:var(--ground)}
+.roof{fill:var(--sheet)}
+.shade{fill:var(--ground);fill-opacity:.16}
+.crow-wing{fill:none;stroke:var(--bone);stroke-width:1.5;stroke-linecap:round;stroke-opacity:.55}
+.crow-leg{fill:none;stroke:var(--ground);stroke-width:2.6;stroke-linecap:round}
+.crow-eye{fill:var(--bone)}
 .cut{fill:#000}.keep{fill:#fff}        /* mask only: never painted */
 .sig__caps{display:grid;gap:1.25rem;width:min(100%,34rem);text-align:center}
 .sig__cap h3{font-size:clamp(1.75rem,6.6vw,2.75rem)}
@@ -145,7 +148,7 @@ section{padding-block:var(--bleed)}
   .js .sig{height:calc(100svh + var(--n,3)*54svh)}
   .js .sig__stage{position:sticky;top:0;height:100svh;overflow:hidden;align-content:center;gap:1.75rem;
     padding:4.5rem var(--gut) calc(1rem + var(--dock))}
-  .js .sig__art{width:min(100%,40rem,calc((100svh - 14.5rem - var(--dock))*1.075))}
+  .js .sig__art{width:min(100%,40rem,calc((100svh - 14.5rem - var(--dock))*1.13))}
   .js .sig__caps{display:block;position:relative;min-height:6.5rem}
   .js .sig__cap{position:absolute;inset:0;opacity:var(--t,0);transform:translate(0,calc((1 - var(--t,0))*14px))}
   .js .draw{stroke-dasharray:1px;stroke-dashoffset:calc((1 - var(--t,0))*1px)}
@@ -206,6 +209,41 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
   transform:scaleX(0);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.bar{display:none}}
 
+/* places, proof, close, footer */
+.places{list-style:none;margin:1.5rem 0 0;padding:0;font:800 clamp(1.5rem,7.4vw,3.25rem)/1.16 var(--disp);letter-spacing:-.015em}
+.shots{grid-template-columns:repeat(3,1fr);gap:.5rem}
+.shot{aspect-ratio:3/4}
+@media (min-width:720px){.shots{grid-template-columns:repeat(3,1fr);gap:.75rem}.shot{aspect-ratio:4/3}}
+.rev{margin-top:2rem;padding:1.5rem 0}
+.rev h3{font-size:1.5rem;margin:0}
+.rev .note{margin-top:.5rem}
+.bignum{display:inline-block;margin-top:1.5rem;padding-bottom:.4rem;border-bottom:2px solid var(--accent);
+  font:800 clamp(2.3rem,11.4vw,6rem)/1 var(--disp);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.close__hint{display:none;margin-top:1.25rem;color:var(--ink-2)}
+.lite .close__hint{display:block}
+.lite .close .hero__cta{display:none}
+footer ul{display:grid}
+footer a{color:var(--ink-2);text-decoration:none}
+.fine footer a:hover{color:var(--ink)}
+@media (max-width:350px){footer a{font-size:.9rem}}
+
+/* wide screens: heading left, list right; the wall sits beside its captions and starts under the first screen */
+@media (min-width:900px){
+  .hero{min-height:0}
+  .hero__in{padding-block:9.5rem 4rem}
+  .split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:4rem;align-items:start}
+  .split .rows,.split .faq,.split .places{margin-top:0}
+  .split .places{font-size:clamp(1.75rem,3.2vw,3.25rem);white-space:nowrap}
+  .facts dt{white-space:nowrap}
+  .facts dd{font-size:clamp(1.5rem,2.4vw,2.25rem)}
+}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  .js.fine .sig__stage{grid-template-columns:auto minmax(15rem,22rem);justify-content:center;justify-items:start;align-items:center;column-gap:4.5rem;padding:5.5rem var(--gut) 2rem}
+  .js.fine .sig__art{width:min(54rem,calc((100svh - 8.5rem)*1.13),calc(100vw - 2*var(--gut) - 28rem))}
+  .js.fine .sig__caps{text-align:left;width:100%;min-height:11rem}
+  .js.fine .sig__cap h3{font-size:clamp(2.25rem,3.4vw,3.5rem)}
+}
+
 /* BOTTOM BAR: phones only. Call, text, quote, always in thumb reach. */
 .dock{display:none}
 .lite{--dock:calc(4rem + env(safe-area-inset-bottom,0px))}
@@ -239,7 +277,6 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
 </style>
 </head>
 <body>
-<div class="bar" aria-hidden="true"></div>
 
 <header class="top">
   <a class="top__name" href="#top" aria-label="Black Crow Construction"><b>Black Crow</b><span>Construction</span></a>
@@ -254,7 +291,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
     <div class="hero__in">
       <div>
         <h1><span>Built right,</span><span>Denver to the</span><span>mountains.</span></h1>
-        <p class="lede">Construction and remodeling by Jose Avila and his crew.</p>
+        <p class="lede">Construction and remodeling, start to finish.</p>
         <div class="hero__cta">
           <a class="btn btn--go" href="#contact" data-quote>Free quote</a>
           <a class="btn" href="tel:+17202769834">Call 720-276-9834</a>
@@ -262,8 +299,8 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
       </div>
       <dl class="facts">
         <div><dt>Owner</dt><dd>Jose Avila</dd></div>
-        <div><dt>Based in</dt><dd>Denver</dd></div>
         <div><dt>Quotes</dt><dd>Free</dd></div>
+        <div><dt>Work comes from</dt><dd>Referrals</dd></div>
       </dl>
     </div>
   </section>
@@ -274,7 +311,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
   <section class="sig" id="how" style="--n:3" aria-label="How a job goes up">
     <div class="sig__stage">
       <div class="sig__art" aria-hidden="true">
-        <svg viewBox="28 14 344 320">
+        <svg viewBox="28 30 344 304">
           <defs>
             <mask id="openings" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="360">
               <rect class="keep" x="0" y="0" width="400" height="360"/>
@@ -283,21 +320,21 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
             </mask>
           </defs>
           <path class="grade" d="M28 324.5H372"/>
-          <!-- beat 1: plates, studs, headers -->
-          <path class="draw" data-beat="1"    pathLength="1" d="M40 320H90M150 320H360"/>
-          <path class="draw" data-beat="1.08" pathLength="1" d="M43 317V74"/>
-          <path class="draw" data-beat="1.14" pathLength="1" d="M80 317V74M87 317V112"/>
-          <path class="draw" data-beat="1.2"  pathLength="1" d="M160 317V74M153 317V112"/>
-          <path class="draw" data-beat="1.26" pathLength="1" d="M195 317V74"/>
-          <path class="draw" data-beat="1.32" pathLength="1" d="M230 317V74M237 317V124"/>
-          <path class="draw" data-beat="1.38" pathLength="1" d="M266 317V236M294 317V236"/>
-          <path class="draw" data-beat="1.44" pathLength="1" d="M330 317V74M323 317V124"/>
-          <path class="draw" data-beat="1.5"  pathLength="1" d="M357 317V74"/>
-          <path class="draw hd" data-beat="1.56" pathLength="1" d="M77 106H163"/>
-          <path class="draw hd" data-beat="1.6"  pathLength="1" d="M227 118H333"/>
-          <path class="draw" data-beat="1.64" pathLength="1" d="M240 233H320"/>
-          <path class="draw" data-beat="1.68" pathLength="1" d="M120 100V74M266 112V74M294 112V74"/>
-          <path class="draw" data-beat="1.76" pathLength="1" d="M40 71H360M40 64H360"/>
+          <!-- beat 1: top plates, studs dropped in, headers, sill, bottom plate -->
+          <path class="draw" data-beat="1"    pathLength="1" d="M40 64H360M40 71H360"/>
+          <path class="draw" data-beat="1.06" pathLength="1" d="M43 74V317"/>
+          <path class="draw" data-beat="1.12" pathLength="1" d="M80 74V317M87 112V317"/>
+          <path class="draw" data-beat="1.18" pathLength="1" d="M160 74V317M153 112V317"/>
+          <path class="draw" data-beat="1.24" pathLength="1" d="M195 74V317"/>
+          <path class="draw" data-beat="1.3"  pathLength="1" d="M230 74V317M237 124V317"/>
+          <path class="draw" data-beat="1.36" pathLength="1" d="M330 74V317M323 124V317"/>
+          <path class="draw" data-beat="1.42" pathLength="1" d="M357 74V317"/>
+          <path class="draw hd" data-beat="1.3" pathLength="1" d="M77 106H163"/>
+          <path class="draw hd" data-beat="1.4" pathLength="1" d="M227 118H333"/>
+          <path class="draw" data-beat="1.44" pathLength="1" d="M120 74V100M266 74V112M294 74V112"/>
+          <path class="draw" data-beat="1.48" pathLength="1" d="M240 233H320"/>
+          <path class="draw" data-beat="1.5"  pathLength="1" d="M266 236V317M294 236V317"/>
+          <path class="draw" data-beat="1.5"  pathLength="1" d="M90 320H40M150 320H360"/>
           <!-- beat 2: four sheets go on and get nailed off -->
           <g mask="url(#openings)">
             <rect class="lay sheet" data-beat="2"    x="40"  y="60" width="80" height="263"/>
@@ -312,6 +349,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
           <path class="fin lap" data-beat="3.06" d="M40 82H360M40 104H360M40 126H360M40 148H360M40 170H360M40 192H360M40 214H360M40 236H360M40 258H360M40 280H360M40 302H360"/>
           <path class="fin trim" data-beat="3.12" d="M40 60H51V312H40ZM349 60H360V312H349Z"/>
           <rect class="fin trim" data-beat="3.12" x="36" y="312" width="328" height="11"/>
+          <rect class="fin roof" data-beat="3.12" x="24" y="41" width="352" height="9"/>
           <rect class="fin trim" data-beat="3.12" x="34" y="50" width="332" height="12"/>
           <rect class="fin trim" data-beat="3.18" x="83" y="106" width="74" height="217"/>
           <rect class="fin trim" data-beat="3.18" x="232" y="116" width="96" height="122"/>
@@ -323,12 +361,13 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
           <circle class="fin knob" data-beat="3.34" cx="144" cy="211" r="2.6"/>
           <path class="draw gold" data-beat="3.3" pathLength="1" d="M243 127H317V227H243Z"/>
           <path class="draw gold thin" data-beat="3.4" pathLength="1" d="M280 127V227M243 177H317"/>
-          <g transform="translate(272 20.2) scale(.62)">
+          <path class="fin shade" data-beat="3.3" d="M51 62H349V67H51ZM157 112H160V312H157ZM328 120H331V238H328ZM231 244H333V247H231Z"/>
+          <g transform="translate(228 275)">
             <g class="lay" data-beat="3.5">
               <path class="crow-leg" d="M40 39V48M47 38V48M37 48H44M44 48H51"/>
               <path class="crow" d="M78 16L64 10C61 6 55 5 51 7C45 10 34 17 22 25L0 35L3 40L24 35C30 40 44 42 52 37C59 32 63 25 65 19Z"/>
-              <path class="crow-leg" d="M52 17C44 23 34 29 17 34"/>
-              <circle class="crow-eye" cx="58" cy="11" r="1.7"/>
+              <path class="crow-wing" d="M52 17C44 23 34 29 17 34"/>
+              <circle class="crow-eye" cx="58" cy="11" r="1.6"/>
             </g>
           </g>
         </svg>
@@ -336,14 +375,15 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
       <div class="sig__caps">
         <div class="sig__cap"><h3>Framed square</h3><p>Every stud where it belongs.</p></div>
         <div class="sig__cap"><h3>Closed in tight</h3><p>Sheathed and nailed off.</p></div>
-        <div class="sig__cap"><h3>Finished right</h3><p>Most of our work comes from referrals.</p></div>
+        <div class="sig__cap"><h3>Finished clean</h3><p>The part your neighbors see.</p></div>
       </div>
     </div>
   </section>
 
   <section class="pale" id="work">
-    <div class="wrap">
+    <div class="wrap split">
       <h2>What are you building?</h2>
+      <div>
       <ul class="rows">
         <li class="rv" style="--i:0"><a href="#contact" data-quote="Kitchen">Kitchen</a></li>
         <li class="rv" style="--i:1"><a href="#contact" data-quote="Bathroom">Bathroom</a></li>
@@ -351,42 +391,42 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
         <li class="rv" style="--i:3"><a href="#contact" data-quote="Addition">Addition</a></li>
         <li class="rv" style="--i:4"><a href="#contact" data-quote="Deck">Deck</a></li>
       </ul>
-      <p class="rows__more">Something else? Tap Free quote and say what it is.</p>
+      <p class="rows__more">Something else? Ask in the free quote.</p>
+      </div>
     </div>
   </section>
 
   <section id="area">
-    <div class="wrap">
+    <div class="wrap split">
       <h2>Where we work</h2>
-      <p class="range rv">Denver<span>,</span> Northern Colorado<span>,</span> Southern Colorado <span>and</span> any mountain city<span>.</span></p>
+      <ul class="places rv">
+        <li>Denver</li>
+        <li>Northern Colorado</li>
+        <li>Southern Colorado</li>
+        <li>Any mountain city</li>
+      </ul>
     </div>
   </section>
 
   <section id="proof" style="padding-top:0">
     <div class="wrap">
       <h2>Recent work</h2>
-      <div class="shots rv">
-        <div class="shot shot--a">Your photo</div>
-        <div class="shot">Your photo</div>
-        <div class="shot">Your photo</div>
-      </div>
-      <p class="note"><b>Preview note for Jose.</b> Your job photos go in these frames.</p>
+      <div class="shots rv"><div class="shot"></div><div class="shot"></div><div class="shot"></div></div>
       <div class="rev rv">
-        <svg viewBox="0 0 128 24" aria-hidden="true"><g transform="translate(0 0)"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></g><g transform="translate(26 0)"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></g><g transform="translate(52 0)"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></g><g transform="translate(78 0)"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></g><g transform="translate(104 0)"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></g></svg>
         <h3>Google reviews</h3>
-        <p class="note"><b>Preview note for Jose.</b> Reviews from your Google profile show here, word for word.</p>
+        <p class="note"><b>Preview note for Jose.</b> Your job photos fill the frames above. Reviews from your Google profile show here, word for word.</p>
       </div>
     </div>
   </section>
 
   <section class="pale" id="faq">
-    <div class="wrap">
+    <div class="wrap split">
       <h2>Before you call</h2>
       <div class="faq">
         <details><summary>Is the quote free?</summary><p>It is. Jose looks at the job first, then gives you a number.</p></details>
-        <details><summary>Who does the work?</summary><p>Jose Avila and a crew of three or four.</p></details>
-        <details><summary>How soon can you start?</summary><p>We take two or three projects a month, so ask early.</p></details>
-        <details><summary>How do I get started?</summary><p>Tap Free quote and answer six short questions. Jose calls you back.</p></details>
+        <details><summary>Who does the work?</summary><p>Jose Avila and his own crew.</p></details>
+        <details><summary>How soon can you start?</summary><p>It depends on the job. Ask early and Jose will give you a date.</p></details>
+        <details><summary>How do I get started?</summary><p>Hit Free quote and answer six short questions. It writes the text for you to send, and Jose gets back to you.</p></details>
       </div>
     </div>
   </section>
@@ -394,6 +434,8 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
   <section class="close" id="contact">
     <div class="wrap">
       <h2>Tell Jose about the job.</h2>
+      <a class="bignum" href="tel:+17202769834">720-276-9834</a>
+      <p class="close__hint">Or tap Free quote.</p>
       <div class="hero__cta">
         <a class="btn btn--go" href="sms:+17202769834" data-quote>Free quote</a>
         <a class="btn" href="tel:+17202769834">Call 720-276-9834</a>
@@ -405,7 +447,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
 
 <footer>
   <div class="wrap">
-    <p>Black Crow Construction LLC · Denver, Colorado</p>
+    <p>Black Crow Construction LLC<br>Denver, Colorado</p>
     <ul>
       <li><a href="tel:+17202769834">720-276-9834</a></li>
       <li><a href="mailto:blackcrowconstruction0@gmail.com">blackcrowconstruction0@gmail.com</a></li>
@@ -476,7 +518,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
     if (bar) bar.style.transform = "scaleX(" + (max > 0 ? clamp(y / max) : 0) + ")";
     if (!live) return;
     var p = span > 0 ? clamp(top / span) : 0;
-    if (scrub) { var lead = root.clientHeight * 0.6; scrub(span > 0 ? clamp((top + lead) / (span * 0.84 + lead)) : 0); return; }
+    if (scrub) { var lead = sig.offsetTop + span * 0.3; scrub(span > 0 ? clamp((top + lead) / (span * 0.84 + lead)) : 0); return; }
     var s = top < -root.clientHeight * 0.45 ? 0 : Math.min(N, 1 + Math.floor(p * N));
     if (s === step) return;
     step = s; sig.setAttribute("data-step", s);
@@ -520,7 +562,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;overflow-wrap
     endpoint: "",                 /* empty = demo: the visitor's own text app opens, prewritten. Nothing is stored or posted. */
     extra: {},
     askUrl: "",
-    hello: "Hi, this is the quote helper for Black Crow Construction. Six quick questions and Jose will call you back with a free quote.",
+    hello: "Hi, this is the quote helper for Black Crow Construction. Six quick questions, then it writes the text for you to send. Jose gets back to you with a free quote.",
     steps: [
       { key: "job",     ask: "What are you building?", chips: ["Kitchen", "Bathroom", "Basement", "Addition", "Deck", "Something else"] },
       { key: "phone",   ask: "Best number to reach you?", type: "tel", auto: "tel" },
